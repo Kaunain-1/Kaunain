@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kaunain Raza — Web Designer · ArtCraft-Style Creative Portfolio</title>
+<meta name="description" content="A bright, playful, ArtCraft-inspired portfolio for a web designer: static sites, responsive design and fluid motion." />
+<!-- ✏️ Edit your name/email in CONFIG at the top of script.js -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+</head>
+<body>
+
+<div id="progressBar"></div>
+<canvas id="paintCanvas" aria-hidden="true"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav-wrap">
+  <nav class="nav">
+    <a class="logo" href="#top">
+      <span class="logo-badge">A</span>
+      <span><strong id="brandName">Kaunain Raza</strong><small>web designer ✦ studio</small></span>
+    </a>
+    <button id="menuBtn" class="menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#studio">Studio</a>
+      <a href="#contact" class="nav-cta">Say hello →</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-copy reveal in-view">
+      <span class="pill">🎨 Hello! I'm <b id="heroName">Kaunain Raza</b> — web designer</span>
+      <h1>
+        I make<br>
+        <span class="word w-coral">websites</span>
+        <span class="word w-teal">that</span><br>
+        <span class="word w-sun">POP!</span>
+        <svg class="squiggle" viewBox="0 0 220 24" aria-hidden="true"><path d="M4 16 Q 30 4 56 14 T 112 14 T 168 12 T 216 14" fill="none" stroke="#FF6B57" stroke-width="7" stroke-linecap="round"/></svg>
+      </h1>
+      <p class="lead">
+        Bright, friendly, hand-crafted websites — fast static builds, layouts that adapt to
+        every screen, and fluid motion that makes scrolling feel like play.
+        Go on, <b>drag the stickers</b> — this page is meant to be touched.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-coral magnetic">See my work →</a>
+        <a href="#studio" class="btn btn-white magnetic">✨ Try the studio demos</a>
+      </div>
+      <div class="stats">
+        <div><strong>&lt;1s</strong><span>load time</span></div>
+        <div><strong>100%</strong><span>responsive</span></div>
+        <div><strong>95+</strong><span>Lighthouse</span></div>
+        <div><strong>0</strong><span>bloat</span></div>
+      </div>
+    </div>
+
+    <div class="hero-art reveal in-view" id="heroArt">
+      <div class="mock tilt" id="heroMock">
+        <div class="mock-bar"><i></i><i></i><i></i><span>my-awesome-site.design</span></div>
+        <div class="mock-body">
+          <div class="mock-line w70"></div>
+          <div class="mock-line w45 coral"></div>
+          <div class="mock-row"><div class="mock-card mc1">🎨</div><div class="mock-card mc2">✦</div><div class="mock-card mc3">♥</div></div>
+          <div class="mock-btn">click me!</div>
+        </div>
+      </div>
+      <!-- draggable stickers — pure play, no driving required -->
+      <div class="sticker s-star sticker-drag" title="Drag me!">⭐</div>
+      <div class="sticker s-heart sticker-drag" title="Drag me!">💖</div>
+      <div class="sticker s-bolt sticker-drag" title="Drag me!">⚡</div>
+      <div class="sticker s-badge spin-slow" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="circ" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+          <text font-size="11.5" font-weight="800" letter-spacing="2"><textPath href="#circ">WEB DESIGNER ✦ EST. 2020 ✦ </textPath></text>
+          <text x="50" y="58" text-anchor="middle" font-size="24">🎨</text>
+        </svg>
+      </div>
+      <div class="float-chip fc-fast">⚡ loads in &lt;1s</div>
+      <div class="float-chip fc-fluid">🌊 fluid motion</div>
+    </div>
+    <p class="drag-hint">✋ psst — drag 💖 onto the ♥, ⚡ onto the ✦, ⭐ onto the 🎨 in the box!</p>
+  </section>
+
+  <div class="marquee m-coral" aria-hidden="true"><div class="marquee-track"><span>STATIC SITES ✦ RESPONSIVE DESIGN ✦ CREATIVE SITES ✦ FLUID MOTION ✦ FAST &amp; PLAYFUL ✦ </span><span>STATIC SITES ✦ RESPONSIVE DESIGN ✦ CREATIVE SITES ✦ FLUID MOTION ✦ FAST &amp; PLAYFUL ✦ </span></div></div>
+  <div class="marquee m-teal reverse" aria-hidden="true"><div class="marquee-track"><span>NO BLOAT ✦ HAND-BUILT ✦ EVERY SCREEN ✦ MADE WITH ♥ ✦ </span><span>NO BLOAT ✦ HAND-BUILT ✦ EVERY SCREEN ✦ MADE WITH ♥ ✦ </span></div></div>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="section">
+    <div class="section-head reveal">
+      <span class="kicker k-coral">01 — About me</span>
+      <h2>The designer behind <em>the stickers</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="portrait-wrap">
+          <button class="thought-bubble" id="thoughtBubble" type="button" title="Tap for another thought">
+            <span class="tb-text" id="thoughtText">Make it pop — but keep it calm…</span>
+            <span class="tb-tail" aria-hidden="true"></span>
+            <span class="tb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <button class="doodle d-pencil" id="drawPencil" type="button" title="Drag the pencil to draw on the portrait" aria-label="Drag the pencil to draw on the portrait">✏️</button>
+          <span class="doodle d-spark" aria-hidden="true">✨</span>
+          <canvas id="drawCanvas" aria-hidden="true"></canvas>
+        <div class="portrait" role="img" aria-label="Illustrated portrait of the designer">
+          <div class="p-sun"></div><div class="p-hill ph1"></div><div class="p-hill ph2"></div>
+          <svg viewBox="0 0 200 200" class="avatar">
+            <circle cx="100" cy="78" r="34" fill="#ffd9b3"/>
+            <path d="M64 84 Q60 40 100 38 Q142 40 136 86 Q124 58 100 60 Q74 60 64 84Z" fill="#2b2135"/>
+            <g id="pupils"><circle cx="88" cy="80" r="4" fill="#2b2135"/><circle cx="114" cy="80" r="4" fill="#2b2135"/></g>
+            <g id="brows" opacity="0">
+              <path d="M80 75 L95 68" stroke="#2b2135" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path d="M107 68 L122 75" stroke="#2b2135" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            </g>
+            <path id="mouth" d="M88 94 Q100 104 114 94" stroke="#2b2135" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle class="cheek" cx="76" cy="90" r="6" fill="#ff9db1" opacity=".85"/><circle class="cheek" cx="126" cy="90" r="6" fill="#ff9db1" opacity=".85"/>
+            <g id="tearDrop" opacity="0"><path d="M126 84 C126 84 121.5 91.5 121.5 95.5 a4.8 4.8 0 0 0 9.6 0 C131.1 91.5 126 84 126 84Z" fill="#5ec8e8" stroke="#2b2135" stroke-width="1.4"/></g>
+            <path d="M58 200 Q62 132 100 128 Q140 132 144 200Z" fill="#FF6B57"/>
+            <rect x="92" y="112" width="18" height="22" rx="8" fill="#ffd9b3"/>
+          </svg>
+          <span class="portrait-tag">that's me (roughly!)</span>
+        </div>
+          <div class="palette-dock" id="paletteDock">
+            <div class="palette-panel" id="palettePanel" aria-label="Drawing tools" aria-hidden="true">
+              <button class="swatch active" type="button" data-color="#ff6b57" style="--c:#ff6b57" aria-label="Coral pencil"></button>
+              <button class="swatch" type="button" data-color="#2ec4b6" style="--c:#2ec4b6" aria-label="Teal pencil"></button>
+              <button class="swatch" type="button" data-color="#7c6ff0" style="--c:#7c6ff0" aria-label="Violet pencil"></button>
+              <button class="swatch" type="button" data-color="#23202b" style="--c:#23202b" aria-label="Ink pencil"></button>
+              <button class="swatch" type="button" data-color="#ffc53d" style="--c:#ffc53d" aria-label="Sunshine pencil"></button>
+              <span class="draw-sep" aria-hidden="true"></span>
+              <button class="draw-tool" id="eraserBtn" type="button" title="Eraser" aria-label="Toggle eraser">🧽</button>
+              <button class="draw-tool" id="clearCanvasBtn" type="button" title="Clear the drawing" aria-label="Clear the drawing">🗑️</button>
+            </div>
+            <button class="palette-handle" id="paletteHandle" type="button" aria-expanded="false" aria-controls="palettePanel" aria-label="Open colour palette" title="Colours">🎨</button>
+          </div>
+        </div>
+        <h3 id="aboutName">Kaunain Raza</h3>
+        <p class="role">Web Designer &amp; Creative Builder</p>
+        <div class="badges"><span>🌍 Working worldwide</span><span>💻 Remote-friendly</span><span>🌈 Colour-powered</span></div>
+        <a href="#contact" class="btn btn-coral btn-block">Let's make something →</a>
+      </div>
+
+      <div class="about-copy reveal">
+        <h3>Hi! I turn “make it pop!” into calm, fast websites people genuinely enjoy.</h3>
+        <p>
+          I specialise in three things and do them with joy: <b>static sites</b> (no database, no bloat,
+          sub-second loads), <b>responsive design</b> (beautiful on a phone, a tablet and a giant monitor),
+          and <b>fluid motion</b> finished like water — eased reveals, gentle parallax and
+          springy little touches throughout.
+        </p>
+        <p>Bold colour, chunky type and playful details on the surface; semantic, accessible, lightning-fast
+        code underneath. That's the whole trick.</p>
+        <div class="skills">
+          <div class="skill"><div><span>Web &amp; UI Design</span><b>95%</b></div><div class="bar"><i data-w="95"></i></div></div>
+          <div class="skill"><div><span>Responsive / Fluid Layouts</span><b>94%</b></div><div class="bar"><i data-w="94"></i></div></div>
+          <div class="skill"><div><span>HTML · CSS · JavaScript</span><b>90%</b></div><div class="bar"><i data-w="90"></i></div></div>
+          <div class="skill"><div><span>Motion &amp; Micro-interactions</span><b>88%</b></div><div class="bar"><i data-w="88"></i></div></div>
+        </div>
+        <div class="tools"><span>Figma</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span><span>GitHub</span><span>Illustrator</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services" class="section">
+    <div class="section-head reveal">
+      <span class="kicker k-teal">02 — What I do</span>
+      <h2>Three crafts, <em>done properly</em></h2>
+    </div>
+    <div class="services-grid">
+      <article class="service svc-coral reveal">
+        <span class="svc-badge">▤</span><h3>Static Sites</h3>
+        <p>Hand-built pages with no database and no bloat. Blisteringly fast, cheap to host, secure by design.</p>
+        <ul><li>Sub-second loads</li><li>Near-zero hosting cost</li><li>Nothing to patch</li></ul>
+      </article>
+      <article class="service svc-teal reveal">
+        <span class="svc-badge">◧</span><h3>Responsive Design</h3>
+        <p>Fluid grids and type that scales from a 320px phone to a 4K monitor — tested at every breakpoint.</p>
+        <ul><li>Mobile-first layouts</li><li>Tested on real widths</li><li>Touch-friendly targets</li></ul>
+      </article>
+      <article class="service svc-sun reveal">
+        <span class="svc-badge">≈</span><h3>Fluid Motion Effects</h3>
+        <p>Eased reveals, gentle parallax and springy micro-interactions — tuned by hand so every scroll feels like water, always respecting reduced motion.</p>
+        <ul><li>Hand-tuned easing curves</li><li>Cursor-parallax backgrounds</li><li>60fps, reduced-motion safe</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section id="work" class="section">
+    <div class="section-head reveal">
+      <span class="kicker k-sun">03 — Selected work</span>
+      <h2>Things I've <em>made &amp; loved</em></h2>
+    </div>
+    <div class="filters reveal" role="tablist" aria-label="Filter work">
+      <button class="chip-f active" data-filter="all">All</button>
+      <button class="chip-f" data-filter="static">▤ Static sites</button>
+    </div>
+    <div class="work-grid" id="workGrid"><!-- JS renders --></div>
+
+    <div class="process reveal">
+      <h3>How a build usually goes 🎨</h3>
+      <ol>
+        <li><b>Sketch</b><span>Content first, wireframes at phone + desktop widths.</span></li>
+        <li><b>Design</b><span>Bold colour, chunky type, motion planned from the start.</span></li>
+        <li><b>Build</b><span>Semantic static HTML/CSS/JS, responsive everywhere.</span></li>
+        <li><b>Polish</b><span>Performance pass, easing tuned by hand, launch day 🎉</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= STUDIO (interactive demos) ================= -->
+  <section id="studio" class="section">
+    <div class="section-head reveal">
+      <span class="kicker k-violet">04 — The studio</span>
+      <h2>Play with the <em>craft itself</em></h2>
+      <p class="sub">Two little hands-on demos straight from my process — just dragging and sliding.</p>
+    </div>
+
+    <div class="vp-card reveal">
+      <h3>📐 Responsive, live</h3>
+      <p class="vp-intro">Drag the width and watch a miniature static site reflow at the real breakpoints I build for.</p>
+      <div class="vp-controls">
+        <button class="vp-btn active-device" data-vp="375">📱 Phone<br><small>375px</small></button>
+        <button class="vp-btn" data-vp="768">▭ Tablet<br><small>768px</small></button>
+        <button class="vp-btn" data-vp="1080">🖥 Desktop<br><small>1080px</small></button>
+        <label class="vp-slider">Viewport width
+          <input type="range" id="vpRange" min="280" max="1120" value="375" aria-label="Preview width in pixels">
+          <b><span id="vpWidth">375</span>px · <span id="vpMode">Phone</span></b>
+        </label>
+      </div>
+      <div class="vp-frame-wrap">
+        <div class="vp-frame is-phone" id="vpFrame">
+          <div class="mini-nav"><strong>Northwind Studio</strong><nav><span>Work</span><span>Team</span><span class="mini-cta">Contact</span></nav></div>
+          <div class="mini-hero">
+            <h4>Calm websites for<br>quiet brands</h4>
+            <p>Static, responsive and fast — designed to be read, not fought with.</p>
+            <span class="mini-btn">Start a project</span><span class="mini-btn ghost">See work</span>
+          </div>
+          <div class="mini-cards">
+            <div><b>🎨 Static</b><p>No database. Loads instantly, hosts anywhere.</p></div>
+            <div><b>📱 Responsive</b><p>One layout, every screen size.</p></div>
+            <div><b>🌊 Fluid</b><p>Gentle motion, tuned by hand.</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="vp-caption">Breakpoints: <b>≤640px phone</b> · <b>641–900px tablet</b> · <b>&gt;900px desktop</b>.</p>
+    </div>
+
+    <div class="motion-card reveal">
+      <h3>🌊 Fluid motion, tuned by hand</h3>
+      <p>Pick an easing curve and duration — the dot travels the same distance, but only one feels like water.</p>
+      <div class="motion-track"><div class="motion-dot" id="motionDot"></div><span class="motion-start">start</span><span class="motion-end">finish</span></div>
+      <div class="motion-controls">
+        <div class="ease-pills" role="group" aria-label="Easing curve">
+          <button class="ease-pill active" data-ease="cubic-bezier(.22,1,.36,1)">Gentle</button>
+          <button class="ease-pill" data-ease="cubic-bezier(.65,0,.35,1)">Balanced</button>
+          <button class="ease-pill" data-ease="cubic-bezier(.34,1.56,.64,1)">Playful</button>
+          <button class="ease-pill" data-ease="linear">Linear</button>
+        </div>
+        <label>Duration
+          <select id="motionDur"><option value="600">0.6s — snappy</option><option value="1000" selected>1.0s — fluid</option><option value="1600">1.6s — dreamy</option></select>
+        </label>
+        <button class="btn btn-ink" id="motionReplay">↻ Replay</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="section">
+    <div class="section-head reveal">
+      <span class="kicker k-coral">05 — Say hello</span>
+      <h2>Let's build yours <em>🎉</em></h2>
+      <p class="sub">Tell me which of the three you need. I usually reply within a day — the form opens Gmail with everything (budget included) already filled in.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <a class="contact-card" href="https://mail.google.com/mail/?view=cm&fs=1&to=kaunain0514@gmail.com&su=Hello%20Kaunain&body=Hi%20Kaunain%2C%0A%0A" target="_blank" rel="noopener">
+          <span>✉️</span><div><small>Email me — opens Gmail</small><strong id="contactEmail">kaunain0514@gmail.com</strong></div><em>open Gmail ↗</em>
+        </a>
+        <a class="contact-card" href="https://wa.me/919263832460?text=Hi%20Kaunain%2C%20I%27m%20interested%20in%20a%20website%20for%20my%20business." target="_blank" rel="noopener">
+          <span>📞</span><div><small>Call / WhatsApp</small><strong id="contactPhone">+91 9263832460</strong></div><em>WhatsApp ↗</em>
+        </a>
+      </div>
+      <form id="contactForm" class="contact-form reveal" novalidate>
+        <label>Your name *<input name="name" required placeholder="Jane Smith"></label>
+        <label>Your email *<input name="email" type="email" required placeholder="jane@brand.com"></label>
+        <fieldset>
+          <legend>I need… *</legend>
+          <label class="radio-chip"><input type="radio" name="kind" value="Static site" checked> ▤ Static site</label>
+          <label class="radio-chip"><input type="radio" name="kind" value="Responsive redesign"> ◧ Responsive redesign</label>
+          <label class="radio-chip"><input type="radio" name="kind" value="Fluid motion"> ≈ Fluid motion</label>
+        </fieldset>
+        <div class="budget-field">
+          <div class="budget-head">
+            <span class="budget-title">Your budget 💸</span>
+            <span class="budget-badge" id="budgetLabel">₹25,000 – ₹50,000</span>
+          </div>
+          <div class="budget-meter" id="budgetMeter" aria-hidden="true">
+            <span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span>
+          </div>
+          <input type="range" name="budget" id="budgetRange" min="1" max="5" step="1" value="3" aria-label="Your budget range">
+          <div class="budget-scale"><span>₹10k</span><span>₹25k</span><span>₹50k</span><span>₹1L</span><span>₹1L+</span></div>
+          <p class="budget-desc" id="budgetDesc">A complete static site, designed &amp; built by me.</p>
+        </div>
+        <label>About your project *<textarea name="message" rows="4" required placeholder="A joyful one-page site for my studio that loads fast and looks great on phones…"></textarea></label>
+        <button type="submit" class="btn btn-coral btn-block">Send it 🎉</button>
+        <p id="formMsg" class="form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="marquee m-ink small" aria-hidden="true"><div class="marquee-track"><span>THANKS FOR STOPPING BY ✦ NOW GO MAKE SOMETHING ✦ </span><span>THANKS FOR STOPPING BY ✦ NOW GO MAKE SOMETHING ✦ </span></div></div>
+  <p>© <span id="year"></span> <span id="footName">Kaunain Raza</span> — static sites · responsive design · fluid motion.</p>
+  <p class="foot-hint">Built with ♥, JavaScript, and a healthy pile of draggable stickers.</p>
+</footer>
+
+<!-- creative scroll wheel -->
+<div id="scrollWheel" role="button" tabindex="0" aria-label="Scroll wheel — drag to scroll, or press Enter for the next section" title="Drag to scroll · click for next section">
+  <div class="sw-rotor" id="swRotor" aria-hidden="true"><div class="sw-colorring"></div></div>
+  <div class="sw-orbit" aria-hidden="true"><i></i></div>
+  <div class="sw-hub" aria-hidden="true"><span class="sw-icon" id="swIcon">🎨</span><span id="swPct">0%</span><small id="swLabel">top</small></div>
+</div>
+<div id="cursorGlow" aria-hidden="true"></div>
+
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
