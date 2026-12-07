@@ -53,15 +53,20 @@ function drawStarPath(g, s) {
   }
   g.closePath(); g.fill();
 }
+let confettiLastTs = 0;
 function ensureConfettiLoop() {
   if (confettiRunning) return;
   confettiRunning = true;
+  confettiLastTs = 0;
   (function tick(ts = 0) {
+    // delta-time normalisation: velocities are tuned per 60fps frame, scale by elapsed time
+    const ff = confettiLastTs ? Math.max(.2, Math.min((ts - confettiLastTs) / 16.7, 3)) : 1;
+    confettiLastTs = ts;
     cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
     confetti = confetti.filter(p => p.life > 0 && p.y < innerHeight + 50 && p.y > -90 && p.x > -90 && p.x < innerWidth + 90);
     confetti.forEach(p => {
-      p.x += p.vx + (p.float ? Math.sin(ts / 320 + (p.seed || 0)) * .7 : 0);
-      p.y += p.vy; p.vy += (p.grav ?? .3); p.vx *= (p.drag ?? .985); p.rot += p.vr; p.life -= (p.decay ?? .009);
+      p.x += p.vx * ff + (p.float ? Math.sin(ts / 320 + (p.seed || 0)) * .7 * ff : 0);
+      p.y += p.vy * ff; p.vy += (p.grav ?? .3) * ff; p.vx *= Math.pow(p.drag ?? .985, ff); p.rot += p.vr * ff; p.life -= (p.decay ?? .009) * ff;
       cctx.save(); cctx.globalAlpha = Math.max(Math.min(p.life, 1), 0);
       cctx.translate(p.x, p.y); cctx.rotate(p.rot); cctx.fillStyle = p.c;
       if (p.shape === "heart") drawHeartPath(cctx, p.w);
@@ -140,14 +145,16 @@ function starBurst(cx, cy) {
   for (let i = 0; i < 80; i++) {
     const side = Math.floor(Math.random() * 4);
     let x, y, vx, vy;
-    if (side === 0) { x = Math.random() * innerWidth; y = -24; vx = (Math.random() - .5) * 2; vy = 1.8 + Math.random() * 3; }
-    else if (side === 1) { x = innerWidth + 24; y = Math.random() * innerHeight; vx = -(1.8 + Math.random() * 3); vy = (Math.random() - .5) * 1.6; }
-    else if (side === 2) { x = Math.random() * innerWidth; y = innerHeight + 24; vx = (Math.random() - .5) * 2; vy = -(1.8 + Math.random() * 2.6); }
-    else { x = -24; y = Math.random() * innerHeight; vx = 1.8 + Math.random() * 3; vy = (Math.random() - .5) * 1.6; }
+    // spawn just inside the edges, stream in fast, and always drift downwards —
+    // no hovering at the edges (strong gravity below keeps them falling)
+    if (side === 0) { x = Math.random() * innerWidth; y = -10; vx = (Math.random() - .5) * 2.4; vy = 2.6 + Math.random() * 3.2; }
+    else if (side === 1) { x = innerWidth + 10; y = Math.random() * innerHeight * .7; vx = -(2.6 + Math.random() * 3.4); vy = 1.2 + Math.random() * 2.2; }
+    else if (side === 2) { x = Math.random() * innerWidth; y = innerHeight + 10; vx = (Math.random() - .5) * 2.4; vy = -(2.2 + Math.random() * 2.4); }
+    else { x = -10; y = Math.random() * innerHeight * .7; vx = 2.6 + Math.random() * 3.4; vy = 1.2 + Math.random() * 2.2; }
     confetti.push({
-      x, y, vx, vy, w: 12 + Math.random() * 14, h: 12, rot: Math.random() * 3, vr: (Math.random() - .5) * .2,
+      x, y, vx, vy, w: 12 + Math.random() * 14, h: 12, rot: Math.random() * 3, vr: (Math.random() - .5) * .22,
       c: cols[Math.floor(Math.random() * cols.length)], life: 1, shape: "star",
-      grav: .07, drag: .992, decay: .004 + Math.random() * .003, float: true, seed: Math.random() * 6
+      grav: .22, drag: .986, decay: .006 + Math.random() * .004
     });
   }
   burst(60, cx, cy);
@@ -303,10 +310,14 @@ if (matchMedia("(hover:hover)").matches && !reducedMotion) {
      💖 heart sticker → ♥ card (yellow)  = hearts rain from every side
      ⚡ bolt sticker  → ✦ card (blue)    = lightning strikes the site
      ⭐ star sticker  → 🎨 card (pink)   = star burst everywhere        */
+function setPageTheme(theme) {
+  document.body.dataset.theme = theme;
+  try { localStorage.setItem("kr-page-theme", theme); } catch {}
+}
 const STICKER_TARGETS = [
-  { cls: "s-heart", sel: ".mc3", effect: heartRain,       msg: "💖 Burst open into little hearts — and disappeared! (it'll be back…)" },
-  { cls: "s-bolt",  sel: ".mc2", effect: lightningStrike, msg: "⚡ ZAP! Lightning shattered that button — and the sticker broke apart!" },
-  { cls: "s-star",  sel: ".mc1", effect: starBurst,       msg: "⭐ Burst into sparkles — and disappeared! (it'll be back…)" },
+  { cls: "s-heart", sel: ".mc3", effect: heartRain,       msg: "💖 Burst into little hearts — the whole page turned light pink! 🎨 palette restores it." },
+  { cls: "s-bolt",  sel: ".mc2", effect: lightningStrike, msg: "⚡ ZAP! Lightning shattered that button — the page turned light yellow! 🎨 palette restores it." },
+  { cls: "s-star",  sel: ".mc1", effect: starBurst,       msg: "⭐ Burst into sparkles — the page turned dark! 🎨 badge palette restores it." },
 ];
 let stickerHintShown = false;
 $$(".sticker-drag").forEach(st => {
@@ -388,6 +399,9 @@ $$(".sticker-drag").forEach(st => {
         [{ transform: "scale(1)" }, { transform: "scale(1.12) rotate(-2deg)" }, { transform: "scale(1)" }],
         { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" });
       target.effect(cx, cy);
+      if (target.cls === "s-heart") setPageTheme("pink");
+      else if (target.cls === "s-bolt") setPageTheme("yellow");
+      else if (target.cls === "s-star") setPageTheme("dark");
       if (target.cls === "s-bolt") {
         // lightning also BREAKS the button it struck
         shardBurst(cx, cy);
@@ -409,23 +423,23 @@ $$(".sticker-drag").forEach(st => {
 });
 
 /* ---------------- work ---------------- */
+// Exactly one project has been shipped so far — Hdpeduct, live on Render.
 const projects = [
-  { t: "Fernwood Studio", cat: "static", catLabel: "Static site", glyph: "F", bg: "linear-gradient(135deg,#7ed491,#2ec4b6)", d: "Portfolio for a landscape architect — hand-built static pages that load in half a second.", specs: ["Static HTML/CSS", "0.5s load", "100 Lighthouse"] },
-  { t: "Harlow & Pine", cat: "static", catLabel: "Static site", glyph: "H", bg: "linear-gradient(135deg,#ffb35c,#ff6b57)", d: "Furniture maker's catalogue with a warm, paper-like feel. Gorgeous on every screen size.", specs: ["Responsive", "Fluid type", "42 static pages"] },
-  { t: "Waitlist — Northwind", cat: "static", catLabel: "Static site", glyph: "N", bg: "linear-gradient(135deg,#5ec8e8,#7c6ff0)", d: "A static signup site with one clear job: early-access signups. Big type, one button, gentle motion cues.", specs: ["Static site", "1 goal", "+4.2% signups"] },
-  { t: "Autumn Reading Series", cat: "static", catLabel: "Static site", glyph: "A", bg: "linear-gradient(135deg,#ff8fab,#ffc53d)", d: "Static event site with dates, speakers and tickets — readable at arm's length, delightful up close.", specs: ["Static site", "Events", "60fps motion"] },
+  { t: "Hdpeduct", cat: "live", catLabel: "Live website · Saudi Arabia", glyph: "H", bg: "linear-gradient(135deg,#f3ead9,#e8b07d)", img: "assets/hdpeduct-live.jpg", url: "https://hdpeduct-w8oa.onrender.com/#home", d: "My first shipped project: a full “engineering dossier” website for a Saudi HDPE pipe & duct supplier — a searchable product catalogue powered by Supabase, an admin dashboard, classifications, blog and enquiry flows, all in a warm drafting-paper design with a dark blueprint mode. Responsive at every width, live on Render.", specs: ["Live on Render ↗", "Vite + Supabase", "Catalogue + Admin"] },
 ];
 $("#workGrid").innerHTML = projects.map((p, i) => `
-  <button class="work-card reveal in-view" data-cat="${p.cat}" data-i="${i}">
+  <a class="work-card reveal in-view" data-cat="${p.cat}" data-i="${i}" href="${p.url}" target="_blank" rel="noopener" aria-label="Visit the live ${p.t} website">
     <div class="work-art" style="background:${p.bg}"><span class="glyph">${p.glyph}</span>
+      ${p.img ? `<img class="work-shot" src="${p.img}" alt="Screenshot of the live ${p.t} website homepage" loading="lazy" onerror="this.remove()">` : ""}
       <span class="device-lines"><i style="width:26px"></i><i style="width:16px"></i><i style="width:34px"></i></span></div>
     <div class="work-meta"><span class="cat">${p.catLabel}</span><h3>${p.t}</h3><p>${p.d}</p>
-      <div class="work-spec">${p.specs.map(s => `<span>${s}</span>`).join("")}</div></div>
-  </button>`).join("");
+      <div class="work-spec">${p.specs.map(s => `<span>${s}</span>`).join("")}</div>
+      <span class="live-cta">Visit live site ↗</span></div>
+  </a>`).join("");
 $$(".work-card").forEach(c => c.addEventListener("click", () => {
   const p = projects[+c.dataset.i], r = c.getBoundingClientRect();
   burst(55, r.left + r.width / 2, r.top + 95); beep(990, .09, "triangle", .1);
-  toast(`✨ “${p.t}” — want one like it? Scroll to Contact below.`);
+  toast(`🚀 Opening the live ${p.t} website…`);
 }));
 $$(".chip-f").forEach(ch => ch.addEventListener("click", () => {
   $$(".chip-f").forEach(x => x.classList.toggle("active", x === ch));
@@ -624,7 +638,8 @@ addEventListener("touchmove", e => {
 }, { passive: true });
 const bgBlobs = $$(".blob");
 const blobDepths = [48, -34, 66];
-const glowEl = $("#cursorGlow"), swRotor = $("#swRotor"), swPct = $("#swPct"), swEl = $("#scrollWheel");
+const glowEl = $("#cursorGlow"), swPct = $("#swPct"), swEl = $("#scrollWheel");
+const trailFill = $("#trailFill"), trailMarker = $("#trailMarker");
 const swIcon = $("#swIcon"), swLabel = $("#swLabel");
 const WHEEL_SECTIONS = [
   { id: "top", icon: "🎨", label: "top" },
@@ -640,10 +655,13 @@ function refreshWheelOffsets() {
     const el = document.getElementById(s.id);
     wheelOffsets[i] = el ? el.getBoundingClientRect().top + window.scrollY : 0;
   });
+  if (typeof layoutTrailDots === "function") layoutTrailDots();
 }
 function wheelSectionIndex() {
   let idx = 0;
   WHEEL_SECTIONS.forEach((s, i) => { if (window.scrollY >= wheelOffsets[i] - innerHeight * .45) idx = i; });
+  const maxScroll = Math.max(document.documentElement.scrollHeight - innerHeight, 1);
+  if (window.scrollY >= maxScroll - 4) idx = WHEEL_SECTIONS.length - 1;
   return idx;
 }
 function nextWheelSection() {
@@ -656,19 +674,37 @@ function nextWheelSection() {
 refreshWheelOffsets();
 setTimeout(refreshWheelOffsets, 900);
 addEventListener("resize", refreshWheelOffsets);
-// build the wheel's tick marks
-for (let i = 0; i < 24; i++) {
-  const tick = document.createElement("span");
-  tick.className = "sw-tick" + (i % 4 === 0 ? " major section-major" : "");
-  const a = (i / 24) * Math.PI * 2;
-  tick.style.left = `calc(50% + ${Math.sin(a) * 41}%)`;
-  tick.style.top = `calc(50% - ${Math.cos(a) * 41}%)`;
-  tick.style.transform = `translate(-50%,-50%) rotate(${a}rad)`;
-  if (i % 4 === 0) tick.style.background = ["#ff6b57", "#2ec4b6", "#ffc53d", "#7c6ff0", "#ff8fab", "#5ec8e8"][i / 4];
-  swRotor.appendChild(tick);
+// paint-trail setup: dashed fill + section splat-dots along the squiggle
+const TRAIL_LEN = 300;
+if (trailFill) { trailFill.style.strokeDasharray = TRAIL_LEN; trailFill.style.strokeDashoffset = TRAIL_LEN; }
+function layoutTrailDots() {
+  const docH = Math.max(document.documentElement.scrollHeight, 1);
+  WHEEL_SECTIONS.forEach((s, i) => {
+    if (!s.trailDot) return;
+    const ratio = Math.max(0, Math.min(1, (wheelOffsets[i] || 0) / docH));
+    s.trailDot.style.top = (ratio * 100) + "%";
+    s.trailDot.style.left = `calc(50% + ${Math.sin(ratio * Math.PI * 4) * 16}%)`;
+  });
 }
+WHEEL_SECTIONS.forEach(s => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "trail-dot"; b.dataset.label = s.label;
+  b.setAttribute("aria-label", "Go to " + s.label);
+  b.addEventListener("click", e => {
+    e.stopPropagation();
+    refreshWheelOffsets();
+    const i = WHEEL_SECTIONS.indexOf(s);
+    window.scrollTo({ top: i === 0 ? 0 : Math.max(0, wheelOffsets[i] - 84), behavior: reducedMotion ? "auto" : "smooth" });
+    beep(840, .06, "triangle", .06);
+  });
+  swEl.appendChild(b); s.trailDot = b;
+});
+layoutTrailDots();
+setTimeout(layoutTrailDots, 900);
+addEventListener("resize", layoutTrailDots);
 let swDrag = null, swMomentum = 0, lastFluidTs = 0, lastPctText = "";
 swEl.addEventListener("pointerdown", e => {
+  if (e.target.closest(".trail-dot")) return; // dots handle their own clicks
   e.preventDefault();
   try { swEl.setPointerCapture(e.pointerId); } catch {}
   swDrag = { y: e.clientY, startY: e.clientY, startT: performance.now(), scroll: window.scrollY, lastY: e.clientY, lastT: performance.now(), vy: 0 };
@@ -723,7 +759,13 @@ function fluidLoop(ts) {
   }
   const maxScroll = Math.max(document.documentElement.scrollHeight - innerHeight, 1);
   const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-  swRotor.style.transform = `rotate(${(progress * 1440).toFixed(1)}deg)`;
+  if (trailFill) trailFill.style.strokeDashoffset = (TRAIL_LEN * (1 - progress)).toFixed(1);
+  if (trailMarker) {
+    const travel = Math.max(swEl.clientHeight - 52, 20);
+    const tmx = Math.sin(progress * Math.PI * 4) * 9;
+    const tilt = Math.max(-24, Math.min(24, (fluidLoop._vel || 0) * .04));
+    trailMarker.style.transform = `translate(calc(-50% + ${tmx.toFixed(1)}px), ${(progress * travel).toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
+  }
   const pct = Math.round(progress * 100) + "%";
   if (pct !== lastPctText) { lastPctText = pct; swPct.textContent = pct; }
   // velocity pulse: the whole wheel swells a touch the faster you scroll
@@ -740,7 +782,7 @@ function fluidLoop(ts) {
     fluidLoop._secIdx = secIdx;
     swIcon.textContent = WHEEL_SECTIONS[secIdx].icon;
     swLabel.textContent = WHEEL_SECTIONS[secIdx].label;
-    $$(".sw-tick.section-major").forEach((tk, i) => tk.classList.toggle("active-major", i === secIdx));
+    $$(".trail-dot").forEach((d, i) => d.classList.toggle("active", i === secIdx));
     if (!reducedMotion) swEl.animate(
       [{ transform: swEl.style.transform }, { transform: swEl.style.transform + " rotate(-9deg)" }, { transform: swEl.style.transform }],
       { duration: 380, easing: "cubic-bezier(.34,1.56,.64,1)" });
@@ -858,6 +900,23 @@ paletteHandle.addEventListener("click", () => {
   setPaletteOpen(open);
   beep(open ? 880 : 620, .05, "sine", .05);
 });
+/* the 🎨 in the centre of the spinning hero badge restores the default page theme
+   (this is separate from the portrait's drawing palette above) */
+const badgePalette = $("#badgePalette");
+function restoreDefaultTheme() {
+  setPageTheme("default");
+  toast("🎨 Default theme restored");
+  beep(880, .07, "triangle", .07);
+  const r = badgePalette?.getBoundingClientRect();
+  if (r) burst(26, r.left + r.width / 2, r.top + r.height / 2);
+  document.querySelector(".s-badge")?.animate(
+    [{ transform: "rotate(0deg) scale(1)" }, { transform: "rotate(360deg) scale(1.08)" }, { transform: "rotate(360deg) scale(1)" }],
+    { duration: 650, easing: "cubic-bezier(.34,1.56,.64,1)" });
+}
+badgePalette?.addEventListener("click", restoreDefaultTheme);
+badgePalette?.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); restoreDefaultTheme(); }
+});
 palettePanel.addEventListener("click", e => {
   if (e.target.closest(".swatch, #eraserBtn, #clearCanvasBtn")) setTimeout(() => setPaletteOpen(false), 180);
 });
@@ -888,4 +947,8 @@ $("#clearCanvasBtn").addEventListener("click", () => {
 });
 
 /* ---------------- boot ---------------- */
+try {
+  const savedTheme = localStorage.getItem("kr-page-theme");
+  if (savedTheme === "pink" || savedTheme === "yellow" || savedTheme === "dark") document.body.dataset.theme = savedTheme;
+} catch {}
 setTimeout(() => toast(`👋 Welcome to ${CONFIG.name}'s studio — drag the stickers!`), 700);

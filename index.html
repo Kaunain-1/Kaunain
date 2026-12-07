@@ -14,7 +14,9 @@
 <body>
 
 <div id="progressBar"></div>
+<div id="themeTint" aria-hidden="true"></div>
 <canvas id="paintCanvas" aria-hidden="true"></canvas>
+<div class="theme-bg tb-pink" aria-hidden="true"></div><div class="theme-bg tb-yellow" aria-hidden="true"></div><div class="theme-bg tb-dark" aria-hidden="true"></div>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
 <!-- ================= NAV ================= -->
@@ -57,6 +59,7 @@
         <a href="#work" class="btn btn-coral magnetic">See my work →</a>
         <a href="#studio" class="btn btn-white magnetic">✨ Try the studio demos</a>
       </div>
+      <p class="theme-hint">🎨 <b>Theme tip:</b> drop the stickers in the box — 💖 turns the page <b>pink</b>, ⚡ <b>yellow</b>, ⭐ <b>dark</b> — and tap the 🎨 palette in the spinning badge to restore.</p>
       <div class="stats">
         <div><strong>&lt;1s</strong><span>load time</span></div>
         <div><strong>100%</strong><span>responsive</span></div>
@@ -67,7 +70,7 @@
 
     <div class="hero-art reveal in-view" id="heroArt">
       <div class="mock tilt" id="heroMock">
-        <div class="mock-bar"><i></i><i></i><i></i><span>my-awesome-site.design</span></div>
+        <div class="mock-bar"><i></i><i></i><i></i><span>hdpeduct-w8oa.onrender.com</span></div>
         <div class="mock-body">
           <div class="mock-line w70"></div>
           <div class="mock-line w45 coral"></div>
@@ -79,17 +82,20 @@
       <div class="sticker s-star sticker-drag" title="Drag me!">⭐</div>
       <div class="sticker s-heart sticker-drag" title="Drag me!">💖</div>
       <div class="sticker s-bolt sticker-drag" title="Drag me!">⚡</div>
-      <div class="sticker s-badge spin-slow" aria-hidden="true">
+      <div class="sticker s-badge spin-slow" aria-label="Web designer badge — click the palette in the middle to restore the default theme">
         <svg viewBox="0 0 100 100">
           <defs><path id="circ" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
           <text font-size="11.5" font-weight="800" letter-spacing="2"><textPath href="#circ">WEB DESIGNER ✦ EST. 2020 ✦ </textPath></text>
-          <text x="50" y="58" text-anchor="middle" font-size="24">🎨</text>
+          <g id="badgePalette" class="badge-palette" tabindex="0" role="button" aria-label="Restore the default theme" title="Click to restore the default theme">
+            <circle cx="50" cy="49" r="17" fill="#ffffff" fill-opacity="0" style="pointer-events:all"/>
+            <text class="badge-pal-emoji" x="50" y="58" text-anchor="middle" font-size="24">🎨</text>
+          </g>
         </svg>
       </div>
       <div class="float-chip fc-fast">⚡ loads in &lt;1s</div>
       <div class="float-chip fc-fluid">🌊 fluid motion</div>
     </div>
-    <p class="drag-hint">✋ psst — drag 💖 onto the ♥, ⚡ onto the ✦, ⭐ onto the 🎨 in the box!</p>
+    <p class="drag-hint">✋ psst — drop 💖 pink · ⚡ yellow · ⭐ dark · tap 🎨 badge to restore!</p>
   </section>
 
   <div class="marquee m-coral" aria-hidden="true"><div class="marquee-track"><span>STATIC SITES ✦ RESPONSIVE DESIGN ✦ CREATIVE SITES ✦ FLUID MOTION ✦ FAST &amp; PLAYFUL ✦ </span><span>STATIC SITES ✦ RESPONSIVE DESIGN ✦ CREATIVE SITES ✦ FLUID MOTION ✦ FAST &amp; PLAYFUL ✦ </span></div></div>
@@ -199,14 +205,11 @@
   <!-- ================= WORK ================= -->
   <section id="work" class="section">
     <div class="section-head reveal">
-      <span class="kicker k-sun">03 — Selected work</span>
-      <h2>Things I've <em>made &amp; loved</em></h2>
+      <span class="kicker k-sun">03 — My live project</span>
+      <h2>The one project I've <em>shipped</em></h2>
+      <p class="sub">Just one project so far — and it's live right now. Click the card to visit it.</p>
     </div>
-    <div class="filters reveal" role="tablist" aria-label="Filter work">
-      <button class="chip-f active" data-filter="all">All</button>
-      <button class="chip-f" data-filter="static">▤ Static sites</button>
-    </div>
-    <div class="work-grid" id="workGrid"><!-- JS renders --></div>
+    <div class="work-grid" id="workGrid"><!-- JS renders the single live project --></div>
 
     <div class="process reveal">
       <h3>How a build usually goes 🎨</h3>
@@ -241,7 +244,7 @@
       </div>
       <div class="vp-frame-wrap">
         <div class="vp-frame is-phone" id="vpFrame">
-          <div class="mini-nav"><strong>Northwind Studio</strong><nav><span>Work</span><span>Team</span><span class="mini-cta">Contact</span></nav></div>
+          <div class="mini-nav"><strong>Demo Studio</strong><nav><span>Work</span><span>Team</span><span class="mini-cta">Contact</span></nav></div>
           <div class="mini-hero">
             <h4>Calm websites for<br>quiet brands</h4>
             <p>Static, responsive and fast — designed to be read, not fought with.</p>
@@ -328,10 +331,13 @@
 </footer>
 
 <!-- creative scroll wheel -->
-<div id="scrollWheel" role="button" tabindex="0" aria-label="Scroll wheel — drag to scroll, or press Enter for the next section" title="Drag to scroll · click for next section">
-  <div class="sw-rotor" id="swRotor" aria-hidden="true"><div class="sw-colorring"></div></div>
-  <div class="sw-orbit" aria-hidden="true"><i></i></div>
-  <div class="sw-hub" aria-hidden="true"><span class="sw-icon" id="swIcon">🎨</span><span id="swPct">0%</span><small id="swLabel">top</small></div>
+<div id="scrollWheel" role="button" tabindex="0" aria-label="Scroll trail — drag to scroll, tap for the next section, or press Enter" title="Drag to scroll · click for next section">
+  <svg class="trail-svg" viewBox="0 0 40 260" preserveAspectRatio="none" aria-hidden="true">
+    <path id="trailBase" d="M20,8 C34,60 6,110 20,160 C32,205 12,235 20,252" pathLength="300"/>
+    <path id="trailFill" d="M20,8 C34,60 6,110 20,160 C32,205 12,235 20,252" pathLength="300"/>
+  </svg>
+  <div class="trail-marker" id="trailMarker" aria-hidden="true"><span class="sw-icon" id="swIcon">🎨</span></div>
+  <div class="trail-hub" aria-hidden="true"><span id="swPct">0%</span><small id="swLabel">top</small></div>
 </div>
 <div id="cursorGlow" aria-hidden="true"></div>
 
